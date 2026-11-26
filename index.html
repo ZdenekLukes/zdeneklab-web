@@ -481,6 +481,76 @@ body{
   to{transform:translateX(-50%)}
 }
 
+/* LYRA teaser: muted loop on the page, full player with sound on click */
+.teaser{
+  position:absolute;
+  z-index:11;
+  left:clamp(26px,4vw,64px);
+  top:50%;
+  transform:translateY(-50%);
+  width:min(190px,15vw);
+  padding:0;
+  border:0;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+  text-align:left;
+}
+.teaser video{
+  display:block;
+  width:100%;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  border-radius:10px;
+  background:#000;
+  border:1px solid rgba(178,204,221,.16);
+  box-shadow:0 0 38px rgba(101,170,215,.13);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.teaser:hover video,.teaser:focus-visible video{border-color:rgba(178,204,221,.42);box-shadow:0 0 46px rgba(101,170,215,.24)}
+.teaser-label{
+  display:block;
+  margin-top:12px;
+  color:#9bdfff;
+  font:700 9px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;
+  text-shadow:0 0 12px rgba(101,216,255,.18);
+}
+.teaser-note{
+  display:block;
+  margin-top:2px;
+  color:#5b6269;
+  font:500 8px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.player{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  place-items:center;
+  background:rgba(0,0,0,.92);
+}
+.player.open{display:grid}
+.player video{
+  max-width:94vw;
+  max-height:92vh;
+  aspect-ratio:9/16;
+  border-radius:10px;
+  background:#000;
+}
+.player-close{
+  position:absolute;
+  top:18px;
+  right:22px;
+  border:0;
+  background:none;
+  color:#949ca4;
+  font:500 28px/1 system-ui,sans-serif;
+  cursor:pointer;
+}
+
 @media(max-width:760px){
   .planet{width:94vw}
   .rings{width:126vw}
@@ -507,6 +577,15 @@ body{
   }
   .cube-nav a,.cube-nav span{letter-spacing:.08em}
   .status{display:none}
+
+  .teaser{
+    top:66px;
+    left:28px;
+    transform:none;
+    width:24vw;
+  }
+  .teaser-label{margin-top:8px;font-size:7px;letter-spacing:.1em}
+  .teaser-note{font-size:6px;letter-spacing:.06em}
 
   .top-center{
     top:102px;
@@ -615,6 +694,19 @@ body{
   </nav>
 
 
+  <button class="teaser" id="teaser" type="button" aria-label="Play the LYRA teaser with sound">
+    <video src="assets/lyra-teaser/lyra-teaser-v5.mp4" poster="assets/lyra-teaser/lyra-teaser-poster.jpg"
+      autoplay muted loop playsinline preload="metadata"></video>
+    <span class="teaser-label">▶ LYRA · TEASER</span>
+    <span class="teaser-note">rendered from the CAD model</span>
+  </button>
+
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="LYRA teaser">
+    <button class="player-close" id="player-close" type="button" aria-label="Close">✕</button>
+    <video id="player-video" src="assets/lyra-teaser/lyra-teaser-v5.mp4" poster="assets/lyra-teaser/lyra-teaser-poster.jpg"
+      controls playsinline preload="none"></video>
+  </div>
+
   <div class="edge side-note">
     Somewhere between <b>AI, hardware and curiosity</b>, something is beginning to move.
   </div>
@@ -679,6 +771,24 @@ body{
 
   // First blink sooner, then irregularly every roughly 6–12 seconds.
   timer = setTimeout(doubleBlink, 3500);
+})();
+</script>
+<script>
+(() => {
+  const teaser = document.getElementById('teaser');
+  const player = document.getElementById('player');
+  const video = document.getElementById('player-video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) teaser.querySelector('video').pause();
+  const close = () => { video.pause(); player.classList.remove('open'); };
+  teaser.addEventListener('click', () => {
+    player.classList.add('open');
+    video.currentTime = 0;
+    video.play();
+  });
+  document.getElementById('player-close').addEventListener('click', close);
+  player.addEventListener('click', e => { if (e.target === player) close(); });
+  video.addEventListener('ended', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 </script>
 </body>
