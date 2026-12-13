@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executable Analog — making analog design knowledge executable</title>
+<meta name="description" content="Validated gm/ID lookup tables of SKY130A, one circuit core for people and programs, and a 30 nA OTA designed with gm/ID and verified in ngspice. Open, reproducible, no commercial license.">
+<meta property="og:title" content="Executable Analog — a 30 nA OTA, from lookup tables to SPICE">
+<meta property="og:description" content="Validated gm/ID tables of an open PDK, a circuit core shared by an interactive app and an agent interface, every prediction checked in ngspice.">
+<meta property="og:image" content="https://zdeneklab.cz/executable-analog/img/og.png">
+<meta property="og:url" content="https://zdeneklab.cz/executable-analog/">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/icon.svg">
+<style>
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 26px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: 38px; line-height: 1.12; font-weight: 650; margin: 0 0 14px; letter-spacing: -.01em; }
+  .hero p.lead { color: var(--fg2); font-size: 16.5px; max-width: 560px; }
+  .cta { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .cta a { padding: 9px 16px; border-radius: 6px; border: 1px solid #24485a; font-weight: 550; }
+  .cta a.main { background: var(--accent); color: #041016; border-color: var(--accent); }
+  .result { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .result h2 { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
+  .sec { max-width: 1080px; margin: 0 auto; padding: 14px 24px; }
+  .sec h2 { font-size: 20px; font-weight: 620; margin: 28px 0 12px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .cards h3 { margin: 0 0 6px; font-size: 15px; } .cards p { color: var(--fg2); margin: 0; font-size: 13.5px; }
+  .chain { font: 13px var(--mono); color: var(--fg2); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: nowrap; }
+  .chain b { color: var(--accent); font-weight: 600; }
+  footer { color: var(--muted); font-size: 12.5px; max-width: 1080px; margin: 30px auto 50px; padding: 0 24px; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 30px; } .hero h1 { font-size: 29px; } .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><b>EXECUTABLE ANALOG</b><span>by ZDENEK LAB</span></a>
+  <nav style="margin-left:auto"><a href="app.html">App</a><a href="report.html">Report</a><a href="method.html">Method</a><a href="limits.html">Limits</a></nav></header>
+<section class="hero">
+  <div>
+    <h1>Analog design knowledge you can run, check and reproduce.</h1>
+    <p class="lead">gm/ID lookup tables of an open 130 nm process, validated against direct SPICE. One deterministic circuit core that a
+    student moves with sliders and a program drives with JSON. A nanoampere amplifier designed with it, and every predicted number
+    checked in ngspice.</p>
+    <div class="cta"><a class="main" href="app.html#ota">Open the 30 nA OTA</a><a href="app.html#stack">Start with two transistors</a><a href="report.html">Read the report</a></div>
+  </div>
+  <div class="result" id="result"><h2>Verified result</h2><p class="hint">loading…</p></div>
+</section>
+<section class="sec">
+  <div class="chain"><b>PDK</b> SKY130A (pinned) → <b>characterization</b> ngspice → <b>tables</b> per unit width → <b>validation</b> vs direct SPICE →
+  <b>gm/ID sizing</b> → <b>operating point</b> of the whole circuit → <b>SPICE verification</b> nominal, PVT, Monte Carlo → <b>trade-offs</b> → <b>interactive</b></div>
+  <h2>What is here</h2>
+  <div class="cards">
+    <div><h3>Tables you can trust, and how much</h3><p>NMOS and PMOS of SKY130A for four unit widths, sixteen lengths, five corners and three temperatures.
+      Every table is checked at random off-grid points against direct simulation; the error distributions and the region of validity are published.</p></div>
+    <div><h3>One core, two kinds of user</h3><p>The interactive app and the command-line/agent interface call the same JavaScript core: the same tables,
+      the same Newton solver, the same nodal analysis. A person and a program cannot get different physics.</p></div>
+    <div><h3>SPICE decides</h3><p>Each design the core proposes is exported as an ngspice netlist from the same data and simulated directly:
+      operating point, AC, noise, transient, 15 PVT corners and Monte Carlo with the PDK mismatch models.</p></div>
+  </div>
+  <h2>What is not new</h2>
+  <p class="hint" style="font-size:14px;max-width:880px">The gm/ID methodology (Silveira, Flandre, Jespers; Jespers and Murmann) and SKY130 gm/ID curve viewers already exist.
+  What this project adds is the circuit level on validated tables at nanoampere currents: the operating point of the whole circuit, the impedance of
+  each node, cause and effect, the design space and a verification loop that a person and an agent share. See the report for the comparison.</p>
+</section>
+<footer>Zdeněk Lukeš · <a href="https://zdeneklab.cz">zdeneklab.cz</a> · SKY130 PDK © SkyWater / Google, Apache-2.0 · ngspice · no commercial EDA, no proprietary data.</footer>
+<script type="module">
+  const f = (v, u) => { const a = Math.abs(v); for (const [k, p] of [[1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n']]) if (a >= k) return `${(v / k).toPrecision(3)} ${p}${u}`; return `${v} ${u}`; };
+  const [ver, cmp] = await Promise.all(['ota_verified', 'comparison'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : null)));
+  const v = ver?.max_gain_20nA, el = document.getElementById('result');
+  if (v) el.innerHTML = `<h2>Verified result · 5T OTA, SKY130A, tt 27 °C · meets the spec in all 15 PVT corners</h2>
+    <div class="kv"><div><span>supply current</span><b>${f(v.spice.Icc, 'A')}</b></div><div><span>DC gain</span><b>${v.spice.A0_dB.toFixed(1)} dB</b></div>
+    <div><span>unity-gain freq.</span><b>${f(v.spice.fu, 'Hz')}</b></div><div><span>phase margin</span><b>${v.spice.PM.toFixed(0)}°</b></div></div>
+    <p class="hint" style="margin-top:12px">ngspice values. ${cmp ? `Lookup-table prediction vs ngspice, worst over ${cmp.rows.length} corner runs: ΔA0 ${cmp.worst.A0.toFixed(2)} dB,
+    Δfu ${(cmp.worst.fu * 100).toFixed(1)} %, ΔPM ${cmp.worst.PM.toFixed(1)}°.` : ''} Reference current source ideal; schematic level, no layout.</p>`;
+</script>
+</body>
+</html>

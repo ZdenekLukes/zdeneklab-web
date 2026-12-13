@@ -1,0 +1,84 @@
+{
+ "nfet": {
+  "points": [
+   {
+    "W": 0.5,
+    "L": 0.5,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 20.67305407148135,
+    "sigma_device_mV": 14.618056721780626
+   },
+   {
+    "W": 1.0,
+    "L": 1.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 9.963494085226166,
+    "sigma_device_mV": 7.045254231975479
+   },
+   {
+    "W": 1.0,
+    "L": 4.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 4.863502082025426,
+    "sigma_device_mV": 3.4390153025150707
+   },
+   {
+    "W": 2.0,
+    "L": 8.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 2.738634808111427,
+    "sigma_device_mV": 1.9365072440091091
+   },
+   {
+    "W": 5.0,
+    "L": 4.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 2.523091463876671,
+    "sigma_device_mV": 1.7840950836610867
+   }
+  ],
+  "AVT_mV_um": 7.251083995587035,
+  "note": "sigma of one device, VGS at 10 nA diode bias, tt 27 C, PDK mismatch models"
+ },
+ "pfet": {
+  "points": [
+   {
+    "W": 0.5,
+    "L": 0.5,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 23.012930504713943,
+    "sigma_device_mV": 16.272599214857983
+   },
+   {
+    "W": 1.0,
+    "L": 1.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 8.961125198123309,
+    "sigma_device_mV": 6.336472394654635
+   },
+   {
+    "W": 1.0,
+    "L": 4.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 4.520732034837198,
+    "sigma_device_mV": 3.196640277760642
+   },
+   {
+    "W": 2.0,
+    "L": 8.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 2.3042514188949816,
+    "sigma_device_mV": 1.6293518038593653
+   },
+   {
+    "W": 5.0,
+    "L": 4.0,
+    "n": 300,
+    "sigma_dvgs_pair_mV": 2.028936969492019,
+    "sigma_device_mV": 1.43467508972789
+   }
+  ],
+  "AVT_mV_um": 7.684500143000743,
+  "note": "sigma of one device, VGS at 10 nA diode bias, tt 27 C, PDK mismatch models"
+ }
+}
