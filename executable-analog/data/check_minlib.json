@@ -1,0 +1,65 @@
+{
+ "worst": 0.0,
+ "rows": [
+  {
+   "dev": "nfet",
+   "corner": "tt",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "nfet",
+   "corner": "ss",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "nfet",
+   "corner": "ff",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "nfet",
+   "corner": "sf",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "nfet",
+   "corner": "fs",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "pfet",
+   "corner": "tt",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "pfet",
+   "corner": "ss",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "pfet",
+   "corner": "ff",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "pfet",
+   "corner": "sf",
+   "max_rel_diff": 0.0,
+   "n": 29
+  },
+  {
+   "dev": "pfet",
+   "corner": "fs",
+   "max_rel_diff": 0.0,
+   "n": 29
+  }
+ ]
+}
