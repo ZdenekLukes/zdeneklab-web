@@ -1,0 +1,25 @@
+More than twenty-four years of analog design taught me to trust a hand calculation only after SPICE agrees with it. So I ran that comparison in the open, at a current where the usual rules of thumb stop working.
+
+A 5-transistor OTA in SkyWater SKY130A: 30 nA from 1.8 V including the bias branch, 1 pF load. Sized on gm/ID lookup tables I characterized from the PDK models, solved as a whole circuit, then simulated directly in ngspice.
+
+• 56.6 dB, 30.9 kHz, 80° phase margin as a unity-gain follower; the specification holds in all 15 process/temperature corners, the 30 nA budget with no margin left (29.998 nA at sf 125 °C)
+• table-based prediction vs ngspice over 45 corner runs: ΔA0 ≤ 0.08 dB, Δfu ≤ 0.8 %, ΔPM ≤ 0.12°
+• offset σ 3.4 mV in a 200-run Monte Carlo with the PDK mismatch models
+
+The time went into details that move results by tens of percent:
+
+1. Width is not a scaling factor in SKY130. At equal gm/ID, ID/W differs by up to 200 % between widths, so the tables are per unit width.
+2. The Cgd that BSIM4 reports in ngspice has no overlap: 0.0002 fF reported, 0.25 fF from the AC admittance.
+3. ngspice's default gmin adds about 0.9 pA of leakage the model does not have.
+4. At 125 °C the junction leakage of a 5 µm device reaches up to a quarter of a 1 nA channel current.
+5. Parallel devices need mult as well as m, or Monte Carlo never averages their mismatch.
+
+At nanoamperes the textbook flow (choose gm/ID, read ID/W, compute W) asks for transistors 0.04–0.13 µm wide. The knob that works is L.
+
+Everything is open and reproducible without a commercial license: the tables with their measured off-grid accuracy, the scripts, the testbenches, the report, and an interactive version of the same core.
+
+https://zdeneklab.cz/executable-analog/
+
+If you design in this current range, I would value your critique of the method and of the numbers.
+
+#AnalogDesign #ICDesign #gmID #SKY130 #LowPower
